@@ -13,6 +13,12 @@ except Exception:
 
 import tower_core as core
 
+if not os.getenv("GOOGLE_API_KEY"):
+    st.set_page_config(page_title="Tower Site Assistant", page_icon="📡", layout="centered")
+    st.error("The Gemini API key isn't configured. Add `GOOGLE_API_KEY = \"...\"` in the app's Secrets "
+             "(Streamlit Cloud: Manage app → Settings → Secrets) or in a local `.env` file, then reload.")
+    st.stop()
+
 st.set_page_config(page_title="Tower Site Assistant", page_icon="📡", layout="wide", initial_sidebar_state="collapsed")
 
 # ------------------------------------------------------------------ look: obsidian black, raised surfaces
@@ -317,9 +323,9 @@ if ss.view == "chat":
                 text, site, panel = ss.pending
                 ss.pending = None
                 with st.chat_message("assistant"):
-                    warm_up()
                     with st.status("Reading the photo, checking the references and the site history…", expanded=False) as status:
                         try:
+                            warm_up()
                             res = core.ask(text, site, panel)
                             ss.messages.append({"role": "assistant", "result": res})
                             status.update(label=f"Done in {res['seconds']} s", state="complete")
