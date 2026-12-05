@@ -1,0 +1,15 @@
+[theme]
+base = "dark"
+primaryColor = "#E8E8E8"
+backgroundColor = "#0A0A0B"            # obsidian
+secondaryBackgroundColor = "#131315"   # raised surfaces
+textColor = "#EDEDED"
+borderColor = "#26262A"
+showWidgetBorder = true
+baseRadius = "14px"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+fileWatcherType = "none"

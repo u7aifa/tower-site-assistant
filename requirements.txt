@@ -1,0 +1,16 @@
+# CPU-only PyTorch (for the reranker) keeps the cloud build small and fast
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit>=1.50
+langchain>=1.0
+langchain-core
+langchain-community
+langchain-classic
+langchain-google-genai
+faiss-cpu
+rank_bm25
+sentence-transformers
+pytesseract
+pillow
+pandas
+python-dotenv
